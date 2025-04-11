@@ -1,4 +1,5 @@
 Welcome to the MeTube wiki!
 
-* [YTDL_OPTIONS Cookbook](YTDL_OPTIONS-Cookbook) - recipes for various useful configurations that can be set via the `YTDL_OPTIONS` and `YTDL_OPTIONS_FILE` environment variables.
-* [OUTPUT_TEMPLATE Cookbook](OUTPUT_TEMPLATE-Cookbook) - recipes for various useful configurations that can be set via the `OUTPUT_TEMPLATE` environment variable.
+### Useful configurations that can be set via environment variables
+* [YTDL_OPTIONS Cookbook](YTDL_OPTIONS-Cookbook) - Example configurations for `YTDL_OPTIONS` and `YTDL_OPTIONS_FILE`.
+* [OUTPUT_TEMPLATE Cookbook](OUTPUT_TEMPLATE-Cookbook) - Example configurations for `OUTPUT_TEMPLATE`.
