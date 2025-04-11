@@ -2,6 +2,8 @@ Here you can find various useful configurations that can be set via the `OUTPUT_
 
 ### Playlist details, author, UNIX filename sanitization
 
+Contributed by [@shalak](https://github.com/shalak).
+
 Set the output filename to the following:
 - playlist name and author, if present
 - playlist number and count, if present (zero-padded, if needed)
