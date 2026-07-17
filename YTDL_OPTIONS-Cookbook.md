@@ -40,7 +40,7 @@ NOTE: due to the complex usage of quotes here (both `"` and `'` are used), it's 
                      "key": "ModifyChapters",
                      "remove_chapters_patterns": [],
                      "remove_ranges": [],
-                     "remove_sponsor_segments":"set()",
+                     "remove_sponsor_segments": [],
                      "sponsorblock_chapter_title": "'[SponsorBlock]: ''%(category_names)l'"},
                     {"add_chapters": true,
                      "add_infojson": "none",

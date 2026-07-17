@@ -1,5 +1,17 @@
-Welcome to the MeTube wiki!
+Welcome to the MeTube wiki — the companion to the [README](https://github.com/alexta69/metube#readme). The README holds the versioned reference (setup, environment variables, yt-dlp option concepts); the wiki holds guides, recipes, and contributed configurations.
 
-### Useful configurations that can be set via environment variables
-* [YTDL_OPTIONS Cookbook](YTDL_OPTIONS-Cookbook) - Example configurations for `YTDL_OPTIONS` and `YTDL_OPTIONS_FILE`.
-* [OUTPUT_TEMPLATE Cookbook](OUTPUT_TEMPLATE-Cookbook) - Example configurations for `OUTPUT_TEMPLATE`.
+### Configuration recipes
+* [YTDL_OPTIONS Cookbook](YTDL_OPTIONS-Cookbook) — example configurations for `YTDL_OPTIONS` and `YTDL_OPTIONS_FILE`.
+* [OUTPUT_TEMPLATE Cookbook](OUTPUT_TEMPLATE-Cookbook) — example configurations for `OUTPUT_TEMPLATE`.
+
+### Integrations
+* [Bookmarklets](Bookmarklets) — send the current browser page to MeTube with one click.
+* [Reverse proxy configurations](Reverse-proxy-configurations) — NGINX, Apache, Caddy, and swag examples.
+
+### Guides
+* [Subscriptions](Subscriptions) — auto-download new uploads from channels and playlists.
+* [Troubleshooting FAQ](Troubleshooting-FAQ) — common issues and how to diagnose them.
+
+---
+
+To contribute a recipe or configuration, [open an issue](https://github.com/alexta69/metube/issues) with the snippet and a short description of what it does — it will be added here with attribution.
