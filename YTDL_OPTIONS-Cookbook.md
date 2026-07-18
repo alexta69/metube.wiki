@@ -47,3 +47,18 @@ NOTE: due to the complex usage of quotes here (both `"` and `'` are used), it's 
                      "add_metadata": false,
                      "key": "FFmpegMetadata"}]}
 ```
+
+## Notifications on download completion
+
+The image includes `curl`, and yt-dlp's `Exec` postprocessor runs a command
+after each successful download — enough for ntfy, Gotify, Pushover, Telegram,
+webhooks, etc.:
+
+    YTDL_OPTIONS={"postprocessors":[{"key":"Exec","exec_cmd":"curl -s -d 'Downloaded: ' -d %(title)q https://ntfy.sh/YOUR_TOPIC","when":"after_move"}]}
+
+`exec_cmd` supports the full yt-dlp output-template syntax (`%(title)q`,
+`%(filepath)q`, ...). To make notifications opt-in per download instead of
+global, define it as a named preset via `YTDL_OPTIONS_PRESETS`.
+
+Note: postprocessors only run on **success** — there is currently no hook for
+failed downloads.

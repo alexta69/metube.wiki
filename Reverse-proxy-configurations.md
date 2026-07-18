@@ -50,6 +50,14 @@ example.com {
 
 The [linuxserver/swag](https://docs.linuxserver.io/general/swag) image includes ready-made snippets for MeTube in [subfolder](https://github.com/linuxserver/reverse-proxy-confs/blob/master/metube.subfolder.conf.sample) and [subdomain](https://github.com/linuxserver/reverse-proxy-confs/blob/master/metube.subdomain.conf.sample) modes, plus Authelia for authentication.
 
+## Why no built-in authentication?
+
+MeTube deliberately has no login system (see #931): authentication done right
+is substantial, security-sensitive complexity, and every reverse proxy above
+adds it in minutes with battle-tested code. Use HTTP basic auth, Authelia,
+or your proxy's equivalent. Anything security-related can be reported via the
+repository's private vulnerability reporting (see SECURITY.md).
+
 ---
 
 Have a working config for another proxy (Traefik, nginx-proxy-manager, HAProxy…)? [Open an issue](https://github.com/alexta69/metube/issues) with the snippet and it will be added here with attribution.
