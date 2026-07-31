@@ -10,6 +10,7 @@ Welcome to the MeTube wiki — the companion to the [README](https://github.com/
 
 ### Guides
 * [Subscriptions](Subscriptions) — auto-download new uploads from channels and playlists.
+* [Hardware-accelerated transcoding](Hardware-accelerated-transcoding) — re-encode downloads on an Intel/AMD GPU.
 * [Troubleshooting FAQ](Troubleshooting-FAQ) — common issues and how to diagnose them.
 
 ---
