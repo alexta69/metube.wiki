@@ -30,3 +30,13 @@ The above bookmarklets use `alert()` for notifications. This variant shows a toa
 ```javascript
 javascript:!function(){function notify(msg) {var sc = document.scrollingElement.scrollTop; var text = document.createElement('span');text.innerHTML=msg;var ts = text.style;ts.all = 'revert';ts.color = '#000';ts.fontFamily = 'Verdana, sans-serif';ts.fontSize = '15px';ts.backgroundColor = 'white';ts.padding = '15px';ts.border = '1px solid gainsboro';ts.boxShadow = '3px 3px 10px';ts.zIndex = '100';document.body.appendChild(text);ts.position = 'absolute'; ts.top = 50 + sc + 'px'; ts.left = (window.innerWidth / 2)-(text.offsetWidth / 2) + 'px'; setTimeout(function () { text.style.visibility = "hidden"; }, 1500);}xhr=new XMLHttpRequest();xhr.open("POST","https://metube.domain.com/add");xhr.send(JSON.stringify({"url":document.location.href,"quality":"best"}));xhr.onload=function() { if(xhr.status==200){notify("Sent to metube!")}else {notify("Send to metube failed. Check the javascript console for clues.")}}}();
 ```
+
+## Sending links from a YouTube front-end (Invidious, Piped)
+
+A link copied from a self-hosted YouTube front-end, like `https://yt.example.com/watch?v=...`, may not be recognised by yt-dlp as a YouTube video. If your instance is behind a login, yt-dlp ends up on the login page and the download fails. Front-ends like these use the same link paths as YouTube, so you can have the bookmarklet send the YouTube link instead. In any of the bookmarklets above, replace `document.location.href` with:
+
+```javascript
+document.location.href.replace(location.host, 'www.youtube.com')
+```
+
+Add your front-end's origin (e.g. `https://yt.example.com`) to `CORS_ALLOWED_ORIGINS`, as for any site where you use a bookmarklet.
