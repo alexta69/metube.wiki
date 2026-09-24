@@ -11,6 +11,7 @@ Welcome to the MeTube wiki — the companion to the [README](https://github.com/
 ### Guides
 * [Subscriptions](Subscriptions) — auto-download new uploads from channels and playlists.
 * [Hardware-accelerated transcoding](Hardware-accelerated-transcoding) — re-encode downloads on an Intel/AMD GPU.
+* [yt-dlp plugins](yt-dlp-plugins) — load yt-dlp plugins into the container, e.g. to accept links from Invidious or Piped.
 * [Troubleshooting FAQ](Troubleshooting-FAQ) — common issues and how to diagnose them.
 
 ---

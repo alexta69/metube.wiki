@@ -41,3 +41,5 @@ document.location.href.replace(location.host, 'www.youtube.com')
 ```
 
 Add your front-end's origin (e.g. `https://yt.example.com`) to `CORS_ALLOWED_ORIGINS`, as for any site where you use a bookmarklet.
+
+This only fixes links sent by the bookmarklet. To make every front-end link work, including pasted links and subscriptions, see the [yt-dlp plugins](yt-dlp-plugins#example-links-from-a-youtube-front-end-invidious-piped) page.
