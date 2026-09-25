@@ -1,6 +1,32 @@
-MeTube can run behind a reverse proxy for HTTPS termination or authentication. When serving under a subdirectory, set `URL_PREFIX` accordingly. MeTube uses WebSocket (Socket.IO) for real-time updates, so the proxy must pass the `Upgrade`/`Connection` headers — the examples below all do.
+MeTube can serve HTTPS itself, or run behind a reverse proxy for HTTPS termination or authentication.
 
-## NGINX
+## Built-in HTTPS
+
+Mount a certificate and key into the container and point MeTube at them:
+
+```yaml
+services:
+  metube:
+    image: ghcr.io/alexta69/metube
+    container_name: metube
+    restart: unless-stopped
+    ports:
+      - "8081:8081"
+    volumes:
+      - /path/to/downloads:/downloads
+      - /path/to/ssl/crt:/ssl/crt.pem
+      - /path/to/ssl/key:/ssl/key.pem
+    environment:
+      - HTTPS=true
+      - CERTFILE=/ssl/crt.pem
+      - KEYFILE=/ssl/key.pem
+```
+
+## Behind a reverse proxy
+
+When serving under a subdirectory, set `URL_PREFIX` accordingly. MeTube uses WebSocket (Socket.IO) for real-time updates, so the proxy must pass the `Upgrade`/`Connection` headers — the examples below all do.
+
+### NGINX
 
 ```nginx
 location /metube/ {
@@ -12,7 +38,7 @@ location /metube/ {
 }
 ```
 
-## Apache
+### Apache
 
 Contributed by [PIE-yt](https://github.com/PIE-yt). Source [here](https://gist.github.com/PIE-yt/29e7116588379032427f5bd446b2cac4).
 
@@ -33,7 +59,7 @@ Contributed by [PIE-yt](https://github.com/PIE-yt). Source [here](https://gist.g
 </Location>
 ```
 
-## Caddy
+### Caddy
 
 The following example Caddyfile gets a reverse proxy going behind [caddy](https://caddyserver.com).
 
@@ -46,7 +72,7 @@ example.com {
 }
 ```
 
-## swag (with Authelia)
+### swag (with Authelia)
 
 The [linuxserver/swag](https://docs.linuxserver.io/general/swag) image includes ready-made snippets for MeTube in [subfolder](https://github.com/linuxserver/reverse-proxy-confs/blob/master/metube.subfolder.conf.sample) and [subdomain](https://github.com/linuxserver/reverse-proxy-confs/blob/master/metube.subdomain.conf.sample) modes, plus Authelia for authentication.
 

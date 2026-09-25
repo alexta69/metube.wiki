@@ -36,7 +36,7 @@ The check interval, name, title filter, and members-only flag can be changed aft
 
 ## State and tuning
 
-Subscription state lives in `subscriptions.json` under `STATE_DIR`. The relevant environment variables (see the [README](https://github.com/alexta69/metube#%EF%B8%8F-configuration-via-environment-variables) for the full reference):
+Subscription state lives in `subscriptions.json` under `STATE_DIR`. The relevant environment variables (see the [README](https://github.com/alexta69/metube#configuration) for the full reference):
 
 | Variable | Default | Meaning |
 | --- | --- | --- |

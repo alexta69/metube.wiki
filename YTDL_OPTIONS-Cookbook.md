@@ -1,4 +1,4 @@
-Here you can find various useful configurations that can be set via the `YTDL_OPTIONS` and `YTDL_OPTIONS_FILE` environment variables.
+Here you can find various useful configurations that can be set via the `YTDL_OPTIONS` and `YTDL_OPTIONS_FILE` environment variables, or as presets. For how global options, presets and per-download overrides combine, see [yt-dlp options](yt-dlp-options).
 
 ### English subtitles & chapter marks, permissions, modification timestamp
 
@@ -21,7 +21,7 @@ NOTE: May cause errors for non-Youtube videos.
 ```
 
 > ⚠️ **Do not apply this to audio downloads.** Picking Audio in the UI already
-> embeds a cover image, and the `writethumbnail` above *switches that off* — see
+> writes tags and embeds a cover image, and the `writethumbnail` above *switches that off* — see
 > [What MeTube already sets for you](#what-metube-already-sets-for-you). To use
 > this for video only, define it as a named preset via `YTDL_OPTIONS_PRESETS`
 > instead of setting it globally.
@@ -103,24 +103,28 @@ UI, then merges your `YTDL_OPTIONS` on top. Options it already handles are best
 left out of `YTDL_OPTIONS` — setting them again is at best redundant, and in one
 case actively harmful.
 
-Picking **Audio** (any format except `wav`) makes MeTube add all of this:
+Picking **Audio** makes MeTube add some of this, depending on the **Tags** choice
+next to the format:
 
-| Option | Purpose |
-|---|---|
-| `writethumbnail` | download the cover image |
-| `FFmpegExtractAudio` | extract to your chosen format and quality |
-| `FFmpegThumbnailsConvertor` | convert the cover to jpg **before** embedding |
-| `FFmpegMetadata` | write tags |
-| `EmbedThumbnail` | embed the cover |
+| Option | Purpose | With cover (default) | No cover | None |
+|---|---|:---:|:---:|:---:|
+| `FFmpegExtractAudio` | extract to your chosen format and quality | ✓ | ✓ | ✓ |
+| `writethumbnail` | download the cover image | ✓ | | |
+| `FFmpegThumbnailsConvertor` | convert the cover to jpg **before** embedding | ✓ | | |
+| `FFmpegMetadata` | write tags | ✓ | ✓ | |
+| `EmbedThumbnail` | embed the cover | ✓ | | |
+
+`wav` can't carry tags, so it only ever gets `FFmpegExtractAudio`. With format
+**Auto**, the audio keeps the codec the site served, moved into a container that can
+hold tags where needed; with Tags **None** it is saved exactly as served.
 
 Picking **Video** adds no postprocessors at all, which is why the metadata
 recipe above is useful there and unnecessary for audio.
 
-> ⚠️ **The `writethumbnail` trap.** MeTube adds that audio chain only when
-> `writethumbnail` is *absent* from your options. The intent was to let you turn
-> cover art off with `"writethumbnail": false`, but the check looks at whether the
-> key is present rather than at its value — so setting it to **`true`** switches
-> the chain off just the same:
+> ⚠️ **The `writethumbnail` trap.** MeTube adds the tagging part of that chain
+> only when `writethumbnail` is *absent* from your options: the check looks at
+> whether the key is present rather than at its value — so setting it to
+> **`true`** switches the chain off just the same as `false`:
 >
 > ```
 > Audio + mp3, no YTDL_OPTIONS        -> ExtractAudio, ThumbnailsConvertor, Metadata, EmbedThumbnail
@@ -132,7 +136,8 @@ recipe above is useful there and unnecessary for audio.
 > filetypes for thumbnail embedding are: mp3..."*, or leaves the image sitting
 > next to the audio file as a separate `.webp`. If cover art has stopped working
 > on your audio downloads, this is almost always why — remove `writethumbnail`
-> from `YTDL_OPTIONS`.
+> from `YTDL_OPTIONS`. To leave out cover art or tags on purpose, use the **Tags**
+> choice instead.
 
 ## Converting a yt-dlp command line into JSON
 
@@ -152,7 +157,8 @@ yt-dlp -x --audio-format mp3 --embed-thumbnail --convert-thumbnail jpg \
 The converter turns that into a block containing `format`, `writethumbnail`,
 `final_ext`, `FFmpegExtractAudio`, `FFmpegThumbnailsConvertor` and
 `EmbedThumbnail` — every one of which MeTube already does when you pick Audio +
-mp3, and one of which (`writethumbnail`) would break it. The only part MeTube
+mp3 with Tags left on **With cover**, and one of which (`writethumbnail`) would
+break it. The only part MeTube
 does not provide is the postprocessor argument, so that is all you need:
 
 ```json

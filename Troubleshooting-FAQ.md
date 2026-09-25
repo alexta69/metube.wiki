@@ -6,11 +6,11 @@ cd /downloads
 yt-dlp <url>
 ```
 
-Once a set of yt-dlp flags works, translate it into `YTDL_OPTIONS` (see [Configuring yt-dlp options](https://github.com/alexta69/metube#%EF%B8%8F-configuring-yt-dlp-options) in the README).
+Once a set of yt-dlp flags works, translate it into `YTDL_OPTIONS` (see [yt-dlp options](yt-dlp-options)).
 
 ## "Sign in to confirm you're not a bot" / age-restricted / members-only videos
 
-YouTube increasingly requires an authenticated session. Export your browser cookies and upload them via **Advanced Options → Upload Cookies** — see [Using browser cookies](https://github.com/alexta69/metube#-using-browser-cookies) in the README.
+YouTube increasingly requires an authenticated session. Export your browser cookies and upload them via **Advanced Options → Upload Cookies** — see [Using browser cookies](Using-browser-cookies).
 
 ## Downloaded files are owned by root / permission errors
 
@@ -28,7 +28,17 @@ MeTube uses WebSocket (Socket.IO) for real-time updates. If you're behind a reve
 
 MeTube refuses requests sent from other websites unless their origin is listed in `CORS_ALLOWED_ORIGINS`. A bookmarklet runs on the page you click it from, so that site (e.g. `https://www.youtube.com`) has to be listed. Extensions need `CORS_ALLOWED_ORIGINS=*`. MeTube logs every refusal, naming the origin to add: `Refused cross-origin POST /add from https://www.youtube.com`.
 
-**A bookmarklet stopped working after updating?** Before release 2026.09.25, MeTube queued downloads from unlisted sites anyway and only hid its reply, so a bookmarklet could seem to work without this setting. Since then those requests are refused, closing a hole that let any website you visited queue or delete downloads on your instance. Add the sites you use the bookmarklet on to `CORS_ALLOWED_ORIGINS`. See [Bookmarklets](Bookmarklets) and the [Sending links to MeTube](https://github.com/alexta69/metube#-sending-links-to-metube) section in the README.
+**A bookmarklet stopped working after updating?** Before release 2026.09.25, MeTube queued downloads from unlisted sites anyway and only hid its reply, so a bookmarklet could seem to work without this setting. Since then those requests are refused, closing a hole that let any website you visited queue or delete downloads on your instance. Add the sites you use the bookmarklet on to `CORS_ALLOWED_ORIGINS`. See [Bookmarklets](Bookmarklets) and [Sending links to MeTube](Sending-links-to-MeTube).
+
+## "Refusing to fetch internal host" (proxies and VPNs)
+
+MeTube refuses URLs that resolve to private, loopback, link-local and other non-global addresses, which protects your network against SSRF: otherwise anyone who can reach your instance could make it fetch from internal hosts. A refused URL fails with `Refusing to fetch internal host "..."` or `Refusing to fetch internal address "..." for host "..."`.
+
+**A proxy doesn't need an exception.** A proxy configured through the `proxy` option in `YTDL_OPTIONS` (or the `*_proxy` environment variables) is always reachable at its own host and port, wherever it lives. Nor do you need one for a proxy that resolves hostnames itself (an HTTP proxy, `socks5`, `socks5h` or `socks4a`): MeTube leaves those lookups to the proxy rather than resolving submitted URLs locally, so none leak and proxy-only hosts still work.
+
+**Fake-IP proxy and VPN clients do.** A proxy/VPN client in Fake-IP mode (sing-box, Clash, Mihomo) resolves hosts to the `198.18.0.0/15` range, so every URL looks internal. Set `ALLOW_PRIVATE_ADDRESSES=true` for these. This disables the SSRF protection entirely, so only use it when you control the network.
+
+Links to a service on your own network, such as a self-hosted Invidious instance, are refused for the same reason — see [yt-dlp plugins](yt-dlp-plugins#example-links-from-a-youtube-front-end-invidious-piped) for a way around it.
 
 ---
 

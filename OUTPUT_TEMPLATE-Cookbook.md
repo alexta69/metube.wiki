@@ -1,4 +1,4 @@
-Here you can find various useful configurations that can be set via the `OUTPUT_TEMPLATE` environment variable.
+Here you can find various useful configurations that can be set via the `OUTPUT_TEMPLATE` environment variable. For which template MeTube uses when, see [Output templates](Output-templates).
 
 ### Playlist details, author, UNIX filename sanitization
 
