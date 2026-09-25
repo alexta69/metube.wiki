@@ -26,7 +26,9 @@ MeTube uses WebSocket (Socket.IO) for real-time updates. If you're behind a reve
 
 ## Browser extension / bookmarklet requests are blocked
 
-Cross-origin requests are denied unless `CORS_ALLOWED_ORIGINS` is configured — see the [Sending links to MeTube](https://github.com/alexta69/metube#-sending-links-to-metube) section in the README.
+MeTube refuses requests sent from other websites unless their origin is listed in `CORS_ALLOWED_ORIGINS`. A bookmarklet runs on the page you click it from, so that site (e.g. `https://www.youtube.com`) has to be listed. Extensions need `CORS_ALLOWED_ORIGINS=*`. MeTube logs every refusal, naming the origin to add: `Refused cross-origin POST /add from https://www.youtube.com`.
+
+**A bookmarklet stopped working after updating?** Before release 2026.09.25, MeTube queued downloads from unlisted sites anyway and only hid its reply, so a bookmarklet could seem to work without this setting. Since then those requests are refused, closing a hole that let any website you visited queue or delete downloads on your instance. Add the sites you use the bookmarklet on to `CORS_ALLOWED_ORIGINS`. See [Bookmarklets](Bookmarklets) and the [Sending links to MeTube](https://github.com/alexta69/metube#-sending-links-to-metube) section in the README.
 
 ---
 
