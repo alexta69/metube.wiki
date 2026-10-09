@@ -10,8 +10,10 @@ on Debian 13 with an Intel N150.
 
 ### 1. Install the VAAPI driver in the image
 
-The MeTube image is based on `python:3.13-slim` (Debian), so you can layer the
-Intel media stack on top of it with a small Dockerfile of your own:
+The MeTube image is based on `python:3.14-slim` (Debian), so you can layer the
+Intel media stack on top of it with a small Dockerfile of your own. Its ffmpeg
+is a static build that loads the VA-API and QSV libraries at runtime, so they
+all have to be installed here, `libva-drm2` included:
 
 ```dockerfile
 FROM ghcr.io/alexta69/metube:latest
@@ -19,6 +21,7 @@ FROM ghcr.io/alexta69/metube:latest
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
         intel-media-va-driver \
+        libva-drm2 \
         libvpl2 \
         libmfx-gen1.2 && \
     rm -rf /var/lib/apt/lists/*
