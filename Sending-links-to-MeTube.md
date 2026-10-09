@@ -32,6 +32,16 @@ The code (Chrome and Firefox variants, contributed by [kushfest](https://github.
 
 [dotvhs](https://github.com/dotvhs) has created an [extension for Raycast](https://www.raycast.com/dot/metube) for adding videos to MeTube directly from Raycast.
 
+## Building an integration
+
+An integration adds a download with a JSON `POST` to `/add`. Only `url` is required; on its own it downloads the video at the best quality. To choose what to download, send the same fields MeTube's form sends:
+
+```json
+{"url": "https://www.youtube.com/watch?v=...", "download_type": "audio", "format": "mp3", "quality": "320"}
+```
+
+`GET /formats` lists everything those fields accept: the download types, and for each one the codecs, formats, qualities and other settings that apply to it, with labels and defaults. Each key is named after the `/add` field it describes. MeTube's own form is built from the same list, so a client that reads it instead of hardcoding the options keeps up as options change. Subtitle languages are suggestions only; any language tag is accepted.
+
 ---
 
 Built another integration? [Open an issue](https://github.com/alexta69/metube/issues) with a link and a short description, and it will be listed here.
