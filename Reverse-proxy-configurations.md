@@ -34,9 +34,11 @@ location /metube/ {
         proxy_http_version 1.1;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection "upgrade";
-        proxy_set_header Host $host;
+        proxy_set_header Host $http_host;
 }
 ```
+
+Pass `Host` as `$http_host`, not `$host`: `$host` drops the port, and over plain HTTP MeTube then refuses its own UI as a cross-origin request (see [Troubleshooting](Troubleshooting-FAQ#the-ui-stays-greyed-out-and-the-log-refuses-metubes-own-address)).
 
 ### Apache
 

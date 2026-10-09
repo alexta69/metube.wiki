@@ -30,6 +30,12 @@ MeTube refuses requests sent from other websites unless their origin is listed i
 
 **A bookmarklet stopped working after updating?** Before release 2026.09.25, MeTube queued downloads from unlisted sites anyway and only hid its reply, so a bookmarklet could seem to work without this setting. Since then those requests are refused, closing a hole that let any website you visited queue or delete downloads on your instance. Add the sites you use the bookmarklet on to `CORS_ALLOWED_ORIGINS`. See [Bookmarklets](Bookmarklets) and [Sending links to MeTube](Sending-links-to-MeTube).
 
+## The UI stays greyed out, and the log refuses MeTube's own address
+
+A log line like `Refused cross-origin POST /socket.io/ from http://192.168.1.100:6510: it was addressed to Host 192.168.1.100` names the address you open MeTube at, so it's not about bookmarklets. Over plain HTTP, browsers don't tell MeTube whether a request came from its own page, so MeTube compares the page's address with the `Host` header the request arrived with. A reverse proxy that rewrites `Host` makes the two disagree. nginx's `proxy_set_header Host $host` drops the port, for example, and nginx sends the upstream's name if you set no `Host` at all.
+
+Fix it in the proxy: pass the original header with `proxy_set_header Host $http_host;` (or `X-Forwarded-Host`, which MeTube also checks). If you can't change the proxy, add the address to `CORS_ALLOWED_ORIGINS`, exactly as the log shows it, scheme and port included: `CORS_ALLOWED_ORIGINS=http://192.168.1.100:6510`. Serving MeTube over HTTPS also avoids it, because browsers then send the `Sec-Fetch-Site` header that settles the question directly.
+
 ## "Refusing to fetch internal host" (proxies and VPNs)
 
 MeTube refuses URLs that resolve to private, loopback, link-local and other non-global addresses, which protects your network against SSRF: otherwise anyone who can reach your instance could make it fetch from internal hosts. A refused URL fails with `Refusing to fetch internal host "..."` or `Refusing to fetch internal address "..." for host "..."`.
