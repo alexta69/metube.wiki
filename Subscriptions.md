@@ -20,6 +20,8 @@ Upcoming (scheduled) live streams are an exception: they are not marked as seen 
 
 * Each enabled subscription is checked on its own interval (default from `SUBSCRIPTION_DEFAULT_CHECK_INTERVAL`, 60 minutes). MeTube's scheduler wakes every minute and checks whatever is due; up to 4 subscriptions are checked concurrently.
 * A check fetches the newest `SUBSCRIPTION_SCAN_PLAYLIST_END` entries of the feed (default 50). Anything not yet seen — and passing the title filter and members-only check — is queued with the subscription's stored download options. If a channel can publish more than that between checks, raise the scan depth or lower the interval.
+* Queued items are named like an Add of the same URL: `OUTPUT_TEMPLATE_PLAYLIST` for a playlist, `OUTPUT_TEMPLATE_CHANNEL` for a channel.
+* YouTube's private and deleted placeholders are left out of the scan, so a video added to a playlist while still private is not marked as seen. It is queued on the first check after it goes public.
 * Option presets and per-subscription overrides also apply during the feed scan itself, so things like cookies or impersonation options configured via a preset work for the scan too, not just the downloads.
 * A failing check records the error on the subscription (shown in the table) without affecting other subscriptions, and is retried at the next interval.
 
