@@ -3,7 +3,7 @@ Welcome to the MeTube wiki — the companion to the [README](https://github.com/
 ### Using MeTube
 * [Subscriptions](Subscriptions) — auto-download new uploads from channels and playlists.
 * [Using browser cookies](Using-browser-cookies) — download private, age-restricted, and "confirm you're not a bot" videos.
-* [Sending links to MeTube](Sending-links-to-MeTube) — browser extensions, bookmarklets, iOS and Android apps, Raycast.
+* [Sending links to MeTube](Sending-links-to-MeTube) — browser extensions, bookmarklets, iOS, Android and Windows apps, Raycast.
   * [Bookmarklets](Bookmarklets) — send the current browser page to MeTube with one click.
 
 ### Configuring downloads

@@ -28,6 +28,10 @@ The code (Chrome and Firefox variants, contributed by [kushfest](https://github.
 
 [sagheerys](https://github.com/sagheerys) created [MeTube Mobile](https://github.com/sagheerys/metube-mobile), two apps that take links from Android's share menu: Lite pulls finished downloads to the phone and removes them from the server, Super keeps them on the server and streams them.
 
+## Windows
+
+The same project also has [MeTube Ember](https://github.com/sagheerys/metube-mobile), a Windows desktop app. Its browser button opens the page you are on in Ember, ready to send to MeTube, and it plays and searches what the server has downloaded.
+
 ## Raycast
 
 [dotvhs](https://github.com/dotvhs) has created an [extension for Raycast](https://www.raycast.com/dot/metube) for adding videos to MeTube directly from Raycast.
