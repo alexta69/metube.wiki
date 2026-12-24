@@ -69,6 +69,55 @@ global, define it as a named preset via `YTDL_OPTIONS_PRESETS`.
 Note: postprocessors only run on **success** — there is currently no hook for
 failed downloads.
 
+## Running a script once the queue is empty
+
+`Exec` runs after every download. To run something once per batch instead, such
+as a Plex or Jellyfin library scan, have it start a script that waits until
+MeTube's queue is empty. Save this as `after-queue.sh` in a folder on the host:
+
+```sh
+#!/bin/sh
+# Runs the command at the bottom once, after MeTube's queue has emptied.
+METUBE=http://localhost:8081   # add your URL_PREFIX, if you set one
+
+if [ "$1" != --wait ]; then
+    # Called by yt-dlp: hand over to a background copy, so the download can finish.
+    setsid sh "$0" --wait >/dev/null 2>&1 &
+    exit 0
+fi
+
+queue_is_empty() {
+    curl -fsS --noproxy '*' "$METUBE/history" |
+        python3 -c 'import json, sys; sys.exit(bool(json.load(sys.stdin)["queue"]))'
+}
+
+# The lock keeps this to one waiting copy. It is released before the command
+# runs, so a download that finishes during the command starts a new wait.
+(
+    flock -n 9 || exit 1
+    until sleep 10; queue_is_empty; do :; done
+) 9>/tmp/after-queue.lock || exit 0
+
+curl -fsS -X POST -H 'Authorization: MediaBrowser Token="YOUR_API_KEY"' http://jellyfin:8096/Library/Refresh
+```
+
+Replace the last line with your own command. For Plex, that is:
+
+    curl -fsS "http://plex:32400/library/sections/all/refresh?X-Plex-Token=YOUR_TOKEN"
+
+Mount the folder into the container, for example with
+`-v /path/to/scripts:/scripts:ro`, and set:
+
+    YTDL_OPTIONS={"postprocessors":[{"key":"Exec","exec_cmd":"sh /scripts/after-queue.sh","when":"after_move"}]}
+
+- The queue is checked every 10 seconds, so the command runs up to about 10
+  seconds after the last download ends.
+- It also runs if some of the downloads failed, but not if all of them did.
+- A scheduled live stream counts as queued, so it holds the command back until
+  the stream has been recorded or canceled.
+- If you serve MeTube over HTTPS, use `https://` in `METUBE` and add `-k` to the
+  first `curl`.
+
 ## Using --parse-metadata (MetadataParser) from JSON
 
 yt-dlp's `--parse-metadata` normally builds Python tuples that JSON can't
